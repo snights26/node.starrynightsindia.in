@@ -2,8 +2,8 @@
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 
-const ABOUT_PAGE_TITLE = "About Starry Nights India | Domestic & International Tours";
-const ABOUT_PAGE_DESCRIPTION = "Learn about Starry Nights India, specialists in customized domestic and international tours, FIT and GIT travel, family holidays, honeymoons, corporate trips and adventure travel.";
+const ABOUT_PAGE_TITLE = "About STARRY NIGHTS HOLIDAYS | Domestic & International Tours";
+const ABOUT_PAGE_DESCRIPTION = "Learn about Starry Nights Holidays, specialists in customized domestic and international tours, FIT and GIT travel, family holidays, honeymoons, corporate trips and adventure travel.";
 
 function upsertMetaTag(attribute, key, content) {
   const selector = `meta[${attribute}="${key}"]`;
@@ -58,20 +58,20 @@ export default function AboutUs() {
 
       {/* HERO */}
 <section className="about-hero">
-  <h1>STARRY NIGHTS INDIA - India's Leading Travel Company</h1>
+  <h1>STARRY NIGHTS HOLIDAYS - India's Leading Travel Company</h1>
 
   <p>
-    STARRY NIGHTS INDIA is a trusted experiential travel company specializing in domestic and international tour packages, luxury honeymoon trips, corporate travel, group tours, and adventure tourism. We design personalized, safe, and premium travel experiences that go beyond destinations - turning every journey into unforgettable memories.
+    STARRY NIGHTS HOLIDAYS is a trusted experiential travel company specializing in domestic and international tour packages, luxury honeymoon trips, corporate travel, group tours, and adventure tourism. We design personalized, safe, and premium travel experiences that go beyond destinations - turning every journey into unforgettable memories.
   </p>
 </section>
 
 
       {/* COMPANY STORY */}
       <section className="about-section story-section">
-  <h2>Our Journey Began With A Dream - The Story of STARRY NIGHTS INDIA</h2>
+  <h2>Our Journey Began With A Dream - The Story of STARRY NIGHTS HOLIDAYS</h2>
 
   <p>
-    STARRY NIGHTS INDIA was founded in September 2017 with a bold vision - to redefine the way India 
+    STARRY NIGHTS HOLIDAYS was founded in September 2017 with a bold vision - to redefine the way India 
     experiences travel. While many travel agencies focused only on selling fixed tour packages and 
     discount-based deals, we believed travel should be emotional, immersive, and transformational. 
     Our mission from day one was clear: create personalized travel experiences that feel premium, safe, 
@@ -81,7 +81,7 @@ export default function AboutUs() {
   <p>
     The journey began as a passionate trekking and adventure travel community in Maharashtra. 
     Weekend treks, night camping experiences, mountain expeditions, and raw nature escapes formed 
-    the foundation of what STARRY NIGHTS INDIA stands for today - adventure tourism with safety, 
+    the foundation of what STARRY NIGHTS HOLIDAYS stands for today - adventure tourism with safety, 
     professionalism, and emotional connection. Under open skies and around campfires, strangers 
     became friends, and a travel community was born.
   </p>
@@ -95,14 +95,14 @@ export default function AboutUs() {
   </p>
 
   <p>
-    STARRY NIGHTS INDIA gradually evolved into a premium experiential travel company offering 
+    STARRY NIGHTS HOLIDAYS gradually evolved into a premium experiential travel company offering 
     complete travel solutions including hotel bookings, transport arrangements, visa assistance, 
     luxury honeymoon planning, corporate offsite coordination, and personalized international tours. 
     Our approach has always been detail-oriented, transparent, and traveler-first.
   </p>
 
   <p>
-    Today, STARRY NIGHTS INDIA is recognized as a trusted travel brand serving families, couples, 
+    Today, STARRY NIGHTS HOLIDAYS is recognized as a trusted travel brand serving families, couples, 
     students, corporates, and adventure enthusiasts. We do not simply sell travel packages - 
     we design meaningful journeys that inspire growth, strengthen relationships, and create 
     lifelong memories. Each itinerary carries our signature blend of strategic planning, 
@@ -110,14 +110,14 @@ export default function AboutUs() {
   </p>
 
   <p>
-    Our journey continues with one powerful promise - every traveler who chooses STARRY NIGHTS INDIA 
+    Our journey continues with one powerful promise - every traveler who chooses STARRY NIGHTS HOLIDAYS 
     returns home not just with photographs, but with stories, friendships, personal growth, and 
     unforgettable experiences. We aim to build a global travel community rooted in responsible tourism, 
     cultural respect, sustainable travel practices, and world-class service excellence.
   </p>
 
   <p>
-    STARRY NIGHTS INDIA is more than a travel company - it is a movement of explorers who believe 
+    STARRY NIGHTS HOLIDAYS is more than a travel company - it is a movement of explorers who believe 
     travel should transform perspectives, create purpose, and connect people beyond borders. 
     And this journey is only just beginning.
   </p>
@@ -127,14 +127,14 @@ export default function AboutUs() {
 
   {/* TIMELINE */}
 <section className="about-section timeline-section">
-  <h2>Our Growth Timeline - The Journey of STARRY NIGHTS INDIA</h2>
+  <h2>Our Growth Timeline - The Journey of STARRY NIGHTS HOLIDAYS</h2>
 
   <div className="timeline">
 
     <div className="timeline-item">
       <h3 className="timeline-year">2017 - The Beginning</h3>
       <p>
-        STARRY NIGHTS INDIA was founded with a passion for trekking expeditions, adventure trips, 
+        STARRY NIGHTS HOLIDAYS was founded with a passion for trekking expeditions, adventure trips, 
         camping experiences, and weekend getaways across Maharashtra. What started as small-group 
         adventure tours quickly grew into a trusted travel community focused on safe trekking, 
         curated itineraries, and experiential travel.
@@ -144,7 +144,7 @@ export default function AboutUs() {
     <div className="timeline-item">
       <h3 className="timeline-year">2019 - Expansion into Domestic Tourism</h3>
       <p>
-        With increasing traveler trust, STARRY NIGHTS INDIA expanded into full-scale domestic tour 
+        With increasing traveler trust, STARRY NIGHTS HOLIDAYS expanded into full-scale domestic tour 
         packages across India, including family vacation packages, student educational tours, 
         corporate outings, group tours, and customized holiday planning. Our operations scaled with 
         structured travel management, professional tour leaders, and improved logistics systems.
@@ -154,7 +154,7 @@ export default function AboutUs() {
     <div className="timeline-item">
       <h3 className="timeline-year">2021 - Government Recognition & Credibility</h3>
       <p>
-        A major milestone came when STARRY NIGHTS INDIA received official recognition from 
+        A major milestone came when STARRY NIGHTS HOLIDAYS received official recognition from 
         Maharashtra Tourism and was onboarded on the MahaBooking portal. This strengthened our 
         credibility as a registered and trusted travel company committed to safety, transparency, 
         and quality tourism services.
@@ -164,7 +164,7 @@ export default function AboutUs() {
     <div className="timeline-item">
       <h3 className="timeline-year">2024 - Entering International & Luxury Travel</h3>
       <p>
-        In 2024, STARRY NIGHTS INDIA entered the international tourism market, launching curated 
+        In 2024, STARRY NIGHTS HOLIDAYS entered the international tourism market, launching curated 
         international holiday packages, luxury honeymoon packages, premium couple getaways, and 
         customized global travel experiences. We expanded into visa assistance, international hotel 
         bookings, luxury travel planning, and premium group departures.
@@ -176,7 +176,7 @@ export default function AboutUs() {
       <p>
         Our future vision includes launching luxury resorts, transport services, adventure parks, 
         corporate travel solutions, destination wedding planning, and a global experiential travel 
-        platform. STARRY NIGHTS INDIA aims to become a globally recognized premium travel brand 
+        platform. STARRY NIGHTS HOLIDAYS aims to become a globally recognized premium travel brand 
         offering end-to-end domestic and international travel services for families, couples, 
         students, corporates, and luxury travelers worldwide.
       </p>
@@ -187,27 +187,27 @@ export default function AboutUs() {
 
       {/* VISION & MISSION */}
      <section className="about-section vm-section">
-  <h2>Our Vision & Mission - STARRY NIGHTS INDIA</h2>
+  <h2>Our Vision & Mission - STARRY NIGHTS HOLIDAYS</h2>
 
   <div className="vm-grid">
     <div className="vm-card">
       <h3>🌍 Our Vision</h3>
 
       <p>
-        At STARRY NIGHTS INDIA, our vision is to become India's most trusted, premium, and globally recognized 
+        At STARRY NIGHTS HOLIDAYS, our vision is to become India's most trusted, premium, and globally recognized 
         experiential travel company delivering world-class travel experiences across adventure tourism, luxury holidays, 
         honeymoon packages, group tours, corporate travel, destination weddings, wellness retreats, and customized international tour packages.
       </p>
 
       <p>
-        We envision STARRY NIGHTS INDIA as a leading travel brand that transforms traditional tour packages into 
+        We envision STARRY NIGHTS HOLIDAYS as a leading travel brand that transforms traditional tour packages into 
         personalized, immersive, and life-changing journeys. Our goal is to redefine the Indian travel industry by 
         offering curated domestic tour packages, international holiday packages, luxury travel planning, and safe 
         adventure trips designed around each traveler's dreams, budget, and lifestyle.
       </p>
 
       <p>
-        Our long-term vision is to build a powerful global travel ecosystem where STARRY NIGHTS INDIA becomes 
+        Our long-term vision is to build a powerful global travel ecosystem where STARRY NIGHTS HOLIDAYS becomes 
         synonymous with premium travel services, safe group departures, customized honeymoon trips, corporate 
         offsite planning, student trips, family vacation packages, and experiential tourism solutions.
       </p>
@@ -215,7 +215,7 @@ export default function AboutUs() {
       <p>
         We aim to set new benchmarks in safety standards, hospitality excellence, customer satisfaction, and 
         operational transparency in the travel and tourism industry. Through responsible tourism, sustainable 
-        travel practices, eco-friendly tour planning, and ethical partnerships, STARRY NIGHTS INDIA strives 
+        travel practices, eco-friendly tour planning, and ethical partnerships, STARRY NIGHTS HOLIDAYS strives 
         to protect nature, respect cultures, and empower local communities.
       </p>
 
@@ -230,7 +230,7 @@ export default function AboutUs() {
       <h3>🚀 Our Mission</h3>
 
       <p>
-        The mission of STARRY NIGHTS INDIA is to deliver safe, affordable, customized, and unforgettable 
+        The mission of STARRY NIGHTS HOLIDAYS is to deliver safe, affordable, customized, and unforgettable 
         travel experiences through expert itinerary planning, certified trek leaders, professional travel 
         consultants, and reliable global travel partners.
       </p>
@@ -248,7 +248,7 @@ export default function AboutUs() {
       </p>
 
       <p>
-        STARRY NIGHTS INDIA prioritizes customer safety, transparent pricing, verified vendors, 
+        STARRY NIGHTS HOLIDAYS prioritizes customer safety, transparent pricing, verified vendors, 
         24/7 travel support, and seamless on-ground coordination to ensure smooth travel execution 
         from inquiry to safe return.
       </p>
@@ -262,7 +262,7 @@ export default function AboutUs() {
 
       <p>
         Ultimately, our mission is to transform every journey into a lifelong memory and every traveler 
-        into a brand ambassador of STARRY NIGHTS INDIA - a travel company built on trust, excellence, 
+        into a brand ambassador of STARRY NIGHTS HOLIDAYS - a travel company built on trust, excellence, 
         innovation, and unforgettable holiday experiences.
       </p>
     </div>
@@ -272,17 +272,17 @@ export default function AboutUs() {
 
       {/* WHY US */}
     <section className="about-section about-highlight">
-  <h2>Why Travelers Choose Starry Nights India</h2>
+  <h2>Why Travelers Choose STARRY NIGHTS HOLIDAYS</h2>
 
   <p>
-    <strong>Starry Nights India</strong> is not just another travel company - we are a trusted name in 
+    <strong>STARRY NIGHTS HOLIDAYS</strong> is not just another travel company - we are a trusted name in 
     tourism management, known for delivering premium tour packages and customized holiday experiences 
     across India and international destinations. Our mission is to design thoughtfully planned journeys 
     that align perfectly with your travel goals, budget, and expectations.
   </p>
 
   <p>
-    As a leading travel company, Starry Nights India specializes in domestic tours, international tours, 
+    As a leading travel company, STARRY NIGHTS HOLIDAYS specializes in domestic tours, international tours, 
     honeymoon packages, group tours, corporate trips, adventure tours, and trekking expeditions. Every 
     holiday package is carefully curated with detailed destination research, professional itinerary planning, 
     and seamless travel coordination to ensure a smooth and stress-free experience.
@@ -303,30 +303,30 @@ export default function AboutUs() {
   </p>
 
   <p>
-    At Starry Nights India, we believe in responsible tourism and transparent travel management. Whether 
+    At STARRY NIGHTS HOLIDAYS, we believe in responsible tourism and transparent travel management. Whether 
     you are planning a family vacation, a romantic honeymoon trip, a student group tour, a corporate retreat, 
     or an adventure trekking tour, our customized tour packages are built to deliver exceptional value and 
     memorable experiences.
   </p>
 
   <p>
-    Thousands of travelers choose Starry Nights India every year for reliable service, professional 
+    Thousands of travelers choose STARRY NIGHTS HOLIDAYS every year for reliable service, professional 
     execution, and well-managed travel experiences. Our growing community of happy travelers reflects 
     our commitment to quality, trust, and consistent excellence in the travel and tourism industry.
   </p>
 
   <p>
-    When you travel with Starry Nights India, you don't just book a tour package - you partner with a 
+    When you travel with STARRY NIGHTS HOLIDAYS, you don't just book a tour package - you partner with a 
     dedicated travel company that prioritizes safety, planning precision, and unforgettable journeys. 
     Your trip becomes our responsibility, and your satisfaction becomes our success.
   </p>
 </section>
 
 <section className="about-section story-section">
-  <h2>Our Premium Travel Services - STARRY NIGHTS INDIA</h2>
+  <h2>Our Premium Travel Services - STARRY NIGHTS HOLIDAYS</h2>
 
   <p>
-    STARRY NIGHTS INDIA is a leading travel company in India offering customized domestic and international tour packages, 
+    STARRY NIGHTS HOLIDAYS is a leading travel company in India offering customized domestic and international tour packages, 
     luxury holidays, honeymoon trips, corporate travel solutions, group tours, adventure tourism, and complete travel management services. 
     As a trusted experiential travel brand, we design personalized travel experiences that combine comfort, safety, premium hospitality, 
     and seamless planning for families, couples, students, corporates, and global explorers.
@@ -335,7 +335,7 @@ export default function AboutUs() {
   <p>
     Our expert travel consultants carefully curate every itinerary to match your budget, preferences, and travel goals. 
     From hotel bookings and flight reservations to visa assistance, transport management, sightseeing tours, and 24/7 travel support, 
-    STARRY NIGHTS INDIA provides end-to-end travel solutions across India and worldwide destinations.
+    STARRY NIGHTS HOLIDAYS provides end-to-end travel solutions across India and worldwide destinations.
   </p>
 
   <h3> Luxury Honeymoon Tour Packages</h3>
@@ -368,7 +368,7 @@ export default function AboutUs() {
 
   <h3>🏫 School, College & Educational Tours</h3>
   <p>
-    STARRY NIGHTS INDIA organizes educational school tours, college trips, industrial visits, historical tours, 
+    STARRY NIGHTS HOLIDAYS organizes educational school tours, college trips, industrial visits, historical tours, 
     and student adventure camps across Delhi, Jaipur, Agra, Manali, Coorg, and international educational destinations. 
     Safety protocols, group management, and structured learning experiences are our top priorities.
   </p>
@@ -396,14 +396,14 @@ export default function AboutUs() {
 
   <h3>🚗 Complete Travel Support & Services</h3>
   <p>
-    STARRY NIGHTS INDIA offers complete travel solutions including hotel bookings, flight tickets, car rentals, 
+    STARRY NIGHTS HOLIDAYS offers complete travel solutions including hotel bookings, flight tickets, car rentals, 
     luxury transport, tour guides, travel insurance, and 24/7 on-trip assistance. Our verified vendors and trusted 
     partners ensure safe, comfortable, and premium travel experiences.
   </p>
 
   <p>
     Whether you are looking for budget travel packages, luxury holidays, private customized tours, group departures, 
-    honeymoon trips, corporate travel management, or international vacations, STARRY NIGHTS INDIA is your trusted 
+    honeymoon trips, corporate travel management, or international vacations, STARRY NIGHTS HOLIDAYS is your trusted 
     travel partner delivering excellence, reliability, and unforgettable journeys.
   </p>
 </section>
