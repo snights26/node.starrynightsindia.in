@@ -66,6 +66,7 @@ function App() {
             element={
               <>
                 <HeroSlider />
+                <TimeZones embedded />
                 <GlobalExplorerPromo />
                 <DynamicRowsContainer page="home" />
                 <Stats />
