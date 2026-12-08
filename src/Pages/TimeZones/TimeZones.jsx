@@ -82,7 +82,7 @@ function AnalogClock({ timeZone, now }) {
   );
 }
 
-export default function TimeZones() {
+export default function TimeZones({ embedded = false }) {
   const navigate = useNavigate();
   const [now, setNow] = useState(() => new Date());
   const [categoryTree, setCategoryTree] = useState([]);
@@ -122,15 +122,39 @@ export default function TimeZones() {
   }, [categoryTree]);
 
   return (
-    <main className="timezones-page">
+  <main
+    className={`timezones-page ${
+      embedded ? "timezones-page--embedded" : ""
+    }`}
+  >
+    {embedded ? (
+      <h2 className="timezones-home-heading">
+        Live World Time Zones
+      </h2>
+    ) : (
       <div className="timezones-page__header">
-        <button className="timezones-back" type="button" onClick={() => navigate(-1)}><MdArrowBack /> Back</button>
+        <button
+          className="timezones-back"
+          type="button"
+          onClick={() => navigate(-1)}
+        >
+          <MdArrowBack /> Back
+        </button>
+
         <div>
-          <p className="timezones-page__eyebrow">Live travel time</p>
+          <p className="timezones-page__eyebrow">
+            Live travel time
+          </p>
+
           <h1>Explore packages by time zone</h1>
-          <p>Choose an IANA time zone clock, then select a region to view its package collection.</p>
+
+          <p>
+            Choose an IANA time zone clock, then select a
+            region to view its package collection.
+          </p>
         </div>
       </div>
+    )}
 
       {loading ? (
         <p className="timezones-state">Loading regional time zones…</p>
