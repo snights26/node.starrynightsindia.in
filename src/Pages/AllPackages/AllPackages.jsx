@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { publicCatalogService } from "../../public-cache/publicData";
 import PackageCard from "../../components/Common/PackageCard";
-import Pagination, { usePagination } from "../../components/Common/Pagination";
+//import Pagination, { usePagination } from "../../components/Common/Pagination";
 import { brandBySlug } from "../../config/brands";
 import "./AllPackages.css";
 
@@ -78,9 +78,9 @@ export default function AllPackages() {
     if (!query) return packages;
     return packages.filter((pkg) => JSON.stringify(pkg).toLowerCase().includes(query));
   }, [packages, searchQuery]);
-  const { page, pageCount, pageItems, setPage } = usePagination(filteredPackages, 12);
+  //const { page, pageCount, pageItems, setPage } = usePagination(filteredPackages, 12);
 
-  useEffect(() => setPage(1), [searchQuery, setPage]);
+  //useEffect(() => setPage(1), [searchQuery, setPage]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -135,7 +135,7 @@ export default function AllPackages() {
 
       {filteredPackages.length > 0 ? (
         <div className="packages-grid">
-          {pageItems.map((pkg, idx) => (
+          {filteredPackages.map((pkg, idx) => (
             <PackageCard
               key={pkg.packageCode || idx}
               image={pkg.image}
@@ -153,7 +153,7 @@ export default function AllPackages() {
               : "No packages are available right now."}
         </div>
       )}
-      <Pagination page={page} pageCount={pageCount} setPage={setPage} itemCount={filteredPackages.length} label="packages" />
+      
     </div>
   );
 }
