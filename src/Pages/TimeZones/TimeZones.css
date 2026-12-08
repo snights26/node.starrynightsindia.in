@@ -35,7 +35,9 @@
   text-transform: uppercase;
 }
 
-/* BACK BUTTON */
+/* =========================================
+   BACK BUTTON
+========================================= */
 
 .timezones-back {
   display: inline-flex;
@@ -57,7 +59,9 @@
   color: var(--app-accent);
 }
 
-/* ORIGINAL GRID */
+/* =========================================
+   ORIGINAL GRID
+========================================= */
 
 .timezones-grid {
   max-width: 1300px;
@@ -67,7 +71,9 @@
   gap: 18px;
 }
 
-/* TIME ZONE CARD */
+/* =========================================
+   TIME ZONE CARD
+========================================= */
 
 .timezone-card {
   min-width: 0;
@@ -76,13 +82,16 @@
   border-radius: 16px;
   background: var(--app-card);
   color: var(--app-text);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 7px;
+
   box-shadow: 0 14px 34px rgba(0, 0, 0, .12);
   font: inherit;
   cursor: pointer;
+
   transition:
     transform .2s ease,
     border-color .2s ease,
@@ -126,7 +135,9 @@
   overflow-wrap: anywhere;
 }
 
-/* ANALOG CLOCK */
+/* =========================================
+   ANALOG CLOCK
+========================================= */
 
 .timezone-clock {
   position: relative;
@@ -169,7 +180,9 @@
   transform: translateY(-50%);
 }
 
-/* CLOCK HANDS */
+/* =========================================
+   CLOCK HANDS
+========================================= */
 
 .timezone-clock__hand {
   position: absolute;
@@ -207,7 +220,9 @@
   background: var(--app-accent);
 }
 
-/* LOADING AND EMPTY STATE */
+/* =========================================
+   LOADING AND EMPTY STATE
+========================================= */
 
 .timezones-state {
   max-width: 1300px;
@@ -289,7 +304,9 @@
   box-sizing: border-box;
 }
 
-/* HOMEPAGE HEADING */
+/* =========================================
+   HOMEPAGE HEADING
+========================================= */
 
 .timezones-home-heading {
   max-width: 1300px;
@@ -300,15 +317,25 @@
   color: var(--app-text);
 }
 
-/* SINGLE ROW HORIZONTAL SCROLL */
+/* =========================================
+   INFINITE SINGLE ROW CAROUSEL
+========================================= */
 
 .timezones-page--embedded .timezones-grid {
-  display: grid;
+  position: relative;
 
+  display: grid;
   grid-template-columns: none;
   grid-template-rows: auto;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(200px, 1fr);
+
+  grid-auto-columns: max(
+    200px,
+    calc(
+      (100% - (var(--zone-count, 5) - 1) * 18px)
+      / var(--zone-count, 5)
+    )
+  );
 
   width: 100%;
   max-width: 1300px;
@@ -321,11 +348,22 @@
   overflow-x: auto;
   overflow-y: hidden;
 
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
+  /* Prevent snapping during automatic movement */
 
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  overflow-anchor: none;
+
+  /* Native mobile swipe */
+
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar */
+
   scrollbar-width: none;
+  -ms-overflow-style: none;
 
   box-sizing: border-box;
 }
@@ -337,12 +375,23 @@
   display: none;
 }
 
-/* CARD SWIPE POSITION */
+/* =========================================
+   HOMEPAGE CLOCK CARDS
+========================================= */
 
 .timezones-page--embedded .timezone-card {
   min-width: 0;
-  scroll-snap-align: start;
+  scroll-snap-align: none;
   box-sizing: border-box;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Prevent clock shrinking */
+
+.timezones-page--embedded .timezone-clock {
+  flex-shrink: 0;
 }
 
 /* HOMEPAGE LOADING STATE */
@@ -353,7 +402,7 @@
 }
 
 /* =========================================
-   HOMEPAGE MOBILE SWIPE LAYOUT
+   HOMEPAGE MOBILE INFINITE CAROUSEL
 ========================================= */
 
 @media (max-width: 700px) {
@@ -371,7 +420,14 @@
     grid-template-columns: none;
     grid-template-rows: auto;
     grid-auto-flow: column;
-    grid-auto-columns: 160px;
+
+    grid-auto-columns: max(
+      160px,
+      calc(
+        (100% - (var(--zone-count, 5) - 1) * 12px)
+        / var(--zone-count, 5)
+      )
+    );
 
     gap: 12px;
     padding: 6px 0 10px;
@@ -379,13 +435,37 @@
     overflow-x: auto;
     overflow-y: hidden;
 
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    overflow-anchor: none;
+
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+
+    -webkit-overflow-scrolling: touch;
   }
 
   .timezones-page--embedded .timezone-clock {
     width: 112px;
     height: 112px;
     flex-shrink: 0;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .timezones-page--embedded .timezone-card {
+    transition: none;
+  }
+
+  .timezones-page--embedded .timezone-card:hover,
+  .timezones-page--embedded .timezone-card:focus-visible {
+    transform: none;
   }
 
 }
