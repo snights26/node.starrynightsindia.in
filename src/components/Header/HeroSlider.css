@@ -1,9 +1,13 @@
+/* =========================================
+   HERO SLIDER
+========================================= */
+
 .hero-slider {
   width: 100%;
   height: 100vh;
   position: relative;
   overflow: hidden;
-  background: black;
+  background: #000;
   touch-action: pan-y;
   user-select: none;
 }
@@ -12,8 +16,13 @@
   cursor: grabbing;
 }
 
+/* =========================================
+   SLIDES
+========================================= */
+
 .slide {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
@@ -33,78 +42,174 @@
 }
 
 .slide.active img {
-  transform: scale(1.1); /* smooth zoom */
+  transform: scale(1.1);
 }
 
-/* DARK GRADIENT */
-/* BLACK GLARE: TOP faint → BOTTOM DARK for smooth overlap */
-/* 🔥 FINAL OVERLAY (TOP + BOTTOM STRONG) */
+/* =========================================
+   BLACK GLARE / GRADIENT OVERLAY
+========================================= */
+
 .overlay {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 
   background:
-    /* 🔴 TOP STRONG (header ke liye) */
-    linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.7) 25%, rgba(0,0,0,0) 60%),
 
-    /* ⚫ BOTTOM STRONG */
-    linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.7) 30%, rgba(0,0,0,0) 60%),
+    /* Top black glare */
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .95) 0%,
+      rgba(0, 0, 0, .70) 25%,
+      transparent 60%
+    ),
 
-    /* 🌑 CENTER SOFT VIGNETTE */
-    radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%);
+    /* Bottom black glare */
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, .75) 20%,
+      rgba(0, 0, 0, .30) 40%,
+      transparent 65%
+    ),
+
+    /* Side dark vignette */
+    radial-gradient(
+      circle at center,
+      transparent 40%,
+      rgba(0, 0, 0, .80) 100%
+    );
 }
+
+/* Extra top fade for navigation */
 
 .hero-slider::before {
   content: "";
   position: absolute;
   top: 0;
+  left: 0;
   width: 100%;
   height: 120px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, .95),
+    transparent
+  );
   z-index: 10;
+  pointer-events: none;
 }
-/* TEXT */
+
+/* Smooth bottom transition */
+
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  background: linear-gradient(
+    to top,
+    #000,
+    transparent
+  );
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
 .hero-text {
   position: absolute;
-  left: 50px;   /* 🔻 thoda adjust */
+  left: clamp(20px, 3vw, 60px);
   bottom: 120px;
-  color: white;
+  max-width: 80%;
+  color: #fff;
   z-index: 5;
+
   opacity: 0;
   transform: translateY(20px);
-  transition: all 0.8s ease;
+
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.slide.active .hero-text {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-text h1 {
-  font-size: 42px;   /* 🔻 from 60 → balanced */
-  font-weight: 700;
+  margin: 0;
   max-width: 520px;
+  font-size: 42px;
+  font-weight: 700;
   line-height: 1.2;
-  text-shadow: 0 0 20px rgba(0,0,0,0.9);
+  text-shadow: 0 0 20px rgba(0, 0, 0, .9);
 }
+
+.hero-text p {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, .86);
+  font-size: 17px;
+  line-height: 1.55;
+  text-shadow: 0 0 18px rgba(0, 0, 0, .85);
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
 
 .hero-text button {
   margin-top: 16px;
   padding: 10px 24px;
   font-size: 15px;
-  background: #e50914;
-  border: none;
-  color: white;
   font-weight: 600;
+  background: #e50914;
+  color: #fff;
+  border: none;
   border-radius: 5px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s ease;
 }
 
 .hero-text button:hover {
   background: #ff1f2d;
   transform: scale(1.05);
 }
-/* 🔥 NETFLIX DASH STYLE */
+
+/* =========================================
+   HERO CORNER LOGO
+========================================= */
+
+.hero-corner-logo {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 140px;
+  height: auto;
+  z-index: 20;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: .3s ease;
+}
+
+.hero-corner-logo:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   SLIDER INDICATORS
+========================================= */
+
 .slider-indicators {
   position: absolute;
-  bottom: 140px;
-  right: 60px;
+  bottom: 100px;
+  right: 40px;
   display: flex;
   gap: 8px;
   z-index: 10;
@@ -115,40 +220,42 @@
   height: 3px;
   padding: 0;
   border: 0;
-  background: rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, .3);
   border-radius: 2px;
-  transition: 0.4s;
+  transition: .4s ease;
   cursor: pointer;
 }
 
 .slider-indicators button.active {
-  background: white;
+  background: #fff;
 }
 
 .slider-indicators button:hover,
 .slider-indicators button:focus-visible {
-  background: white;
+  background: #fff;
   outline: none;
   transform: scaleY(1.8);
 }
 
-
-
-.hero-text p {
-  max-width: 560px;
-  margin: 12px 0 0;
-  color: rgba(255,255,255,0.86);
-  font-size: 17px;
-  line-height: 1.55;
-  text-shadow: 0 0 18px rgba(0,0,0,0.85);
-}
+/* =========================================
+   EMPTY SLIDER STATE
+========================================= */
 
 .hero-slider-empty-state {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 30%, rgba(229,9,20,0.18), transparent 32%),
-    linear-gradient(135deg, #070707, #151515 48%, #050505);
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(229, 9, 20, .18),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #070707,
+      #151515 48%,
+      #050505
+    );
 }
 
 .hero-slider-empty-state .hero-text {
@@ -156,156 +263,100 @@
   transform: none;
 }
 
-@media (max-width: 768px) {
-  .hero-text p {
-    max-width: 74%;
-    font-size: 10px;
-    line-height: 1.35;
-  }
-}
+/* =========================================
+   TABLET AND MOBILE RESPONSIVE
+========================================= */
 
-@media (max-width: 480px) {
-  .hero-text p {
-    font-size: 10px;
-  }
-}
-
-.hero-text {
-  position: absolute;
-  left: 60px;
-  bottom: 150px;
-  color: white;
-  z-index: 5;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s ease;
-}
-
-.slide.active .hero-text {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* 🔥 TOP LEFT LOGO */
-.hero-corner-logo {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  width: 140px;   /* 🔻 from 200 */
-  height: auto;
-  z-index: 20;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: 0.3s ease;
-}
-
-.hero-corner-logo:hover {
-  transform: scale(1.05);
-}
-
-
-/* TEXT */
-.hero-text {
-  position: absolute;
-  left: 50px;   /* 🔻 thoda adjust */
-  bottom: 120px;
-  color: white;
-  z-index: 5;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s ease;
-}
-
-.hero-text h1 {
-  font-size: 42px;   /* 🔻 from 60 → balanced */
-  font-weight: 700;
-  max-width: 520px;
-  line-height: 1.2;
-  text-shadow: 0 0 20px rgba(0,0,0,0.9);
-}
-
-.hero-text button {
-  margin-top: 16px;
-  padding: 10px 24px;
-  font-size: 15px;
-  background: #e50914;
-  border: none;
-  color: white;
-  font-weight: 600;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.hero-text button:hover {
-  background: #ff1f2d;
-  transform: scale(1.05);
-}
-
-/* ACTIVE TEXT ANIMATION */
-.slide.active .hero-text {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* 🔥 LOGO FIX */
-.hero-corner-logo {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  width: 140px;   /* 🔻 from 200 */
-  height: auto;
-  z-index: 20;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: 0.3s ease;
-}
-
-.hero-corner-logo:hover {
-  transform: scale(1.05);
-}
-
-/* 🔥 INDICATORS FIX */
-.slider-indicators {
-  bottom: 100px;
-  right: 40px;
-}
-
-.slider-indicators button {
-  width: 28px;
-  height: 3px;
-}
-
-/* ================= MOBILE ================= */
 @media (max-width: 768px) {
 
   .hero-slider {
-    height: 65vh;
+    height: 40vh;
+    min-height: 260px;
   }
+
+  /* Strong mobile black glare */
+
+  .overlay {
+    background:
+
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, .85) 0%,
+        rgba(0, 0, 0, .35) 25%,
+        transparent 55%
+      ),
+
+      linear-gradient(
+        to top,
+        #000 0%,
+        rgba(0, 0, 0, .85) 15%,
+        rgba(0, 0, 0, .50) 35%,
+        transparent 75%
+      ),
+
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, .45),
+        transparent 80%
+      );
+  }
+
+  .hero-slider::before {
+    height: 70px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .85),
+      transparent
+    );
+  }
+
+  .hero-slider::after {
+    height: 30px;
+  }
+
+  /* Text bottom-left placement */
 
   .hero-text {
     left: 20px;
-    bottom: 70px;
+    bottom: 35px;
+    max-width: calc(100% - 40px);
   }
 
   .hero-text h1 {
-    font-size: 14px;  
-    max-width: 70%;
+    font-size: clamp(20px, 4vw, 30px);
+    max-width: 100%;
+    line-height: 1.2;
+  }
+
+  .hero-text p {
+    max-width: 90%;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .hero-text button {
-    padding: 4px 9px;
-    font-size: 8px;
-  }
- .hero-corner-logo {
-    width: 55px;
-    margin-left: 80%;
-    top: 10px;
+    margin-top: 10px;
+    padding: 7px 14px;
+    font-size: 11px;
   }
 
+  /* Mobile corner logo */
+
+  .hero-corner-logo {
+    top: 10px;
+    right: 15px;
+    left: auto;
+    width: 55px;
+    margin: 0;
+  }
+
+  /* Mobile bottom-right indicators */
+
   .slider-indicators {
-    bottom: 90px;
-    right: 20px;
+    bottom: 15px;
+    right: 15px;
+    gap: 5px;
   }
 
   .slider-indicators button {
@@ -313,130 +364,44 @@
     height: 2px;
   }
 
-  .slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1);
-  transition: transform 6s ease-in-out;
 }
 
-.slide.active img {
-  transform: scale(1.1); /* smooth zoom */
-}
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
 
-.hero-slider {
-  width: 100%;
-  height: 40vh;
-  position: relative;
-  overflow: hidden;
-  background: black;
-}
-.overlay{
-background:
-
-/* soft top fade */
-linear-gradient(
-to bottom,
-rgba(0,0,0,.55),
-rgba(0,0,0,.25) 28%,
-transparent 60%
-),
-
-/* soft bottom fade */
-linear-gradient(
-to top,
-rgba(0,0,0,.55),
-rgba(0,0,0,.25) 30%,
-transparent 60%
-);
-
-}
-
-.hero-slider::before{
-height:70px;
-background:linear-gradient(
-to bottom,
-rgba(0,0,0,.50),
-transparent
-);
-}
-}
-
-/* SMALL DEVICES */
 @media (max-width: 480px) {
 
-  .hero-text h1 {
-    font-size: 14px;
+  .hero-slider {
+    height: 40vh;
+    min-height: 250px;
   }
 
   .hero-text {
-    bottom: 90px;
+    left: 16px;
+    bottom: 30px;
+    max-width: calc(100% - 32px);
   }
 
-  .hero-corner-logo {
-    width: 55px;
-    margin-left: 80%;
-    top: 10px;
+  .hero-text h1 {
+    font-size: 20px;
   }
 
-    .slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1);
-  transition: transform 6s ease-in-out;
-}
-
-.slide.active img {
-  transform: scale(1.1); /* smooth zoom */
-}
-
-.overlay{
-background:
-
-linear-gradient(
-to bottom,
-rgba(0,0,0,.45),
-transparent 55%
-),
-
-linear-gradient(
-to top,
-rgba(0,0,0,.50),
-transparent 55%
-);
-
-}
-}
-
-/* Dynamic hero content from admin-managed slider records. */
-.hero-text p {
-  max-width: 560px;
-  margin: 12px 0 0;
-  color: rgba(255,255,255,0.86);
-  font-size: 17px;
-  line-height: 1.55;
-  text-shadow: 0 0 18px rgba(0,0,0,0.85);
-}
-
-.hero-slider-empty-state {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 30%, rgba(229,9,20,0.18), transparent 32%),
-    linear-gradient(135deg, #070707, #151515 48%, #050505);
-}
-
-.hero-slider-empty-state .hero-text {
-  opacity: 1;
-  transform: none;
-}
-
-@media (max-width: 768px) {
   .hero-text p {
-    max-width: 74%;
-    font-size: 10px;
-    line-height: 1.35;
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.4;
   }
+
+  .hero-text button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .slider-indicators {
+    right: 12px;
+    bottom: 12px;
+  }
+
 }
