@@ -44,7 +44,7 @@
 
 /* 🔥 Hidden initially */
 .header-logo-img {
-  height: 46px;
+  height: clamp(50px, 5vw, 100px);
   width: auto;
   object-fit: contain;
 
@@ -58,6 +58,7 @@
 .luxury-header.scrolled .header-logo-img {
   opacity: 0 !important;
 }
+
 
 
 /* 🔥 Premium hover */
@@ -283,7 +284,7 @@
 
   /* thoda compact feel */
   .luxury-header.scrolled .header-logo-img{
-    height: 40px;
+     height: clamp(40px, 6vw, 55px);
   }
 }
 
