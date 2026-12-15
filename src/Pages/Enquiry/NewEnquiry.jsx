@@ -75,20 +75,54 @@ function NewEnquiry() {
       return;
     }
 
-    try {
-      setIsSubmitting(true);
-      await api.post("/enquiries", form);
-      setShowPopup(true);
-      setForm(initialForm);
+try {
+  setIsSubmitting(true);
 
-      setTimeout(() => {
-        setShowPopup(false);
-      }, 2000);
-    } catch {
-      alert("Unable to submit enquiry");
-    } finally {
+  // Collect child ages without adding UI fields
+  const childCount = Number(form.child || 0);
+  const childAges = [];
+
+  for (let i = 1; i <= childCount; i++) {
+    const age = prompt(`Enter Age of Child ${i}:`);
+
+    if (age === null) {
       setIsSubmitting(false);
+      return;
     }
+
+    if (age.trim() === "" || !/^\d+$/.test(age) || Number(age) > 17) {
+      alert("Please enter a valid child age (0-17).");
+      setIsSubmitting(false);
+      return;
+    }
+
+    childAges.push(age);
+  }
+
+  // Add child ages to Additional Notes
+  const updatedMessage = childAges.length > 0
+    ? `${form.message}\nChild Ages: ${childAges.join(", ")}`
+    : form.message;
+
+  const enquiryData = {
+    ...form,
+    message: updatedMessage
+  };
+
+  await api.post("/enquiries", enquiryData);
+
+  setShowPopup(true);
+  setForm(initialForm);
+
+  setTimeout(() => {
+    setShowPopup(false);
+  }, 2000);
+
+} catch {
+  alert("Unable to submit enquiry");
+} finally {
+  setIsSubmitting(false);
+}
   };
 
   return (
@@ -165,6 +199,7 @@ function NewEnquiry() {
                 <label>Meal Plan</label>
                 <select name="mealplan" value={form.mealplan} onChange={handleChange}>
                   <option value="">Select</option>
+                  <option value="EPAI">EPAI (Room Only)</option>
                   <option value="CPAI">CPAI (Breakfast)</option>
                   <option value="MAPAI">MAPAI (Breakfast + Dinner)</option>
                   <option value="APAI">APAI (All Meals)</option>
@@ -172,12 +207,12 @@ function NewEnquiry() {
               </div>
 
             <div className="field">
-              <label>Start Date</label>
+              <label>Tour Start Date</label>
               <input type="date" name="startDate" value={form.startDate} onChange={handleChange} max={form.endDate || undefined} />
             </div>
 
             <div className="field">
-              <label>End Date</label>
+              <label>Tour End Date</label>
               <input type="date" name="endDate" value={form.endDate} onChange={handleChange} min={form.startDate || undefined} />
             </div>
 
