@@ -119,13 +119,14 @@ box-sizing:border-box;
 
 /* PERSON GRID FIX */
 .persons-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.persons-grid input{
-  flex:1;
-  min-width:0;
+.persons-grid input {
+  width: 100%;
+  min-width: 0;
 }
 
 textarea {
