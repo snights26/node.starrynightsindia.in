@@ -413,7 +413,7 @@ function NewEnquiry() {
 
               <div className="field">
 
-                <label>Children Age Groups</label>
+                <label>Children Distribution by Age Group</label>
 
                 <div className="persons-grid">
 
