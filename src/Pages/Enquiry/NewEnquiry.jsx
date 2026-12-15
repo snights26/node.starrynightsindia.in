@@ -79,25 +79,26 @@ try {
   setIsSubmitting(true);
 
   // Collect child ages without adding UI fields
-  const childCount = Number(form.child || 0);
-  const childAges = [];
+ const childCount = Number(form.child || 0);
+const childAges = [];
 
-  for (let i = 1; i <= childCount; i++) {
-    const age = prompt(`Enter Age of Child ${i}:`);
+for (let i = 1; i <= childCount; i++) {
 
-    if (age === null) {
-      setIsSubmitting(false);
-      return;
-    }
+  let age = window.prompt(`Enter Age of Child ${i} (0-17):`);
 
-    if (age.trim() === "" || !/^\d+$/.test(age) || Number(age) > 17) {
-      alert("Please enter a valid child age (0-17).");
-      setIsSubmitting(false);
-      return;
-    }
-
-    childAges.push(age);
+  if (age === null) {
+    return;
   }
+
+  age = age.trim();
+
+  if (age === "" || !/^\d+$/.test(age) || Number(age) > 17) {
+    alert(`Please enter a valid age for Child ${i} (0-17).`);
+    return;
+  }
+
+  childAges.push(Number(age));
+}
 
   // Add child ages to Additional Notes
   const updatedMessage = childAges.length > 0
