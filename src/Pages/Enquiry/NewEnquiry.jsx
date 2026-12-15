@@ -102,11 +102,11 @@ function NewEnquiry() {
 
         {/* CUSTOMER DETAILS */}
         <div className="form-section">
-          <h3>Customer Details</h3>
+          <h3>Guest Details</h3>
 
           <div className="form-grid">
             <div className="field">
-              <label>Customer Name</label>
+              <label>Guest Name</label>
               <input name="name" value={form.name} onChange={handleChange} required />
             </div>
 
