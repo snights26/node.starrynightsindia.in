@@ -463,10 +463,6 @@ function NewEnquiry() {
 
                 </div>
 
-                <small style={{ color: "#aaa", marginTop: "6px" }}>
-                  Total children in all age groups must match Children Count.
-                </small>
-
               </div>
 
             )}
