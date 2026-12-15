@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./NewEnquiry.css";
@@ -34,12 +35,19 @@ function NewEnquiry() {
     message: ""
   };
 
+  const initialAgeGroups = {
+    "0-4 Years": "",
+    "5-8 Years": "",
+    "9-12 Years": "",
+    "13-18 Years": ""
+  };
+
   const [form, setForm] = useState(initialForm);
   const [showPopup, setShowPopup] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // CHILD AGES
-  const [childAges, setChildAges] = useState([]);
+  // CHILD AGE GROUPS
+  const [ageGroupCounts, setAgeGroupCounts] = useState(initialAgeGroups);
 
   // HANDLE CHANGE
   const handleChange = (e) => {
@@ -56,20 +64,9 @@ function NewEnquiry() {
       [name]: updatedValue
     }));
 
-    // AUTOMATIC CHILD AGE FIELDS
-    if (name === "child") {
-
-      const count = Math.max(
-        0,
-        Math.min(20, Number(value) || 0)
-      );
-
-      setChildAges(prev =>
-        Array.from(
-          { length: count },
-          (_, i) => prev[i] || ""
-        )
-      );
+    // RESET AGE GROUPS WHEN CHILD COUNT IS ZERO
+    if (name === "child" && Number(value) === 0) {
+      setAgeGroupCounts(initialAgeGroups);
     }
   };
 
@@ -87,14 +84,15 @@ function NewEnquiry() {
 
   }, [form.adult, form.child]);
 
-  // HANDLE CHILD AGE CHANGE
-  const handleChildAgeChange = (index, value) => {
+  // HANDLE AGE GROUP CHANGE
+  const handleAgeGroupChange = (e) => {
 
-    setChildAges(prev =>
-      prev.map((age, i) =>
-        i === index ? value : age
-      )
-    );
+    const { name, value } = e.target;
+
+    setAgeGroupCounts(prev => ({
+      ...prev,
+      [name]: value
+    }));
 
   };
 
@@ -128,16 +126,42 @@ function NewEnquiry() {
       return;
     }
 
-    // VALIDATE CHILD AGES
-    const validAges = childAges.every(age =>
-      age !== "" &&
-      /^\d+$/.test(age) &&
-      Number(age) >= 0 &&
-      Number(age) <= 17
+    // VALIDATE CHILD COUNT
+    const childCount = Number(form.child || 0);
+
+    if (
+      !Number.isInteger(childCount) ||
+      childCount < 0 ||
+      childCount > 20
+    ) {
+      alert("Please enter a valid child count (0-20).");
+      return;
+    }
+
+    // VALIDATE AGE GROUP COUNTS
+    const ageGroupValues = Object.values(ageGroupCounts);
+
+    const validAgeGroups = ageGroupValues.every(value =>
+      value === "" ||
+      (/^\d+$/.test(value) && Number(value) <= 20)
     );
 
-    if (!validAges) {
-      alert("Please enter valid ages for all children (0-17).");
+    if (!validAgeGroups) {
+      alert("Please enter valid age group counts.");
+      return;
+    }
+
+    // CALCULATE TOTAL CHILDREN IN AGE GROUPS
+    const ageGroupTotal = ageGroupValues.reduce(
+      (total, value) => total + Number(value || 0),
+      0
+    );
+
+    // MATCH CHILD COUNT WITH AGE GROUP TOTAL
+    if (childCount !== ageGroupTotal) {
+      alert(
+        `Children Count (${childCount}) and Age Group Total (${ageGroupTotal}) must match.`
+      );
       return;
     }
 
@@ -145,10 +169,15 @@ function NewEnquiry() {
 
       setIsSubmitting(true);
 
-      // ADD CHILD AGES TO ADDITIONAL NOTES
-      const updatedMessage = childAges.length > 0
-        ? `${form.message}\nChild Ages: ${childAges.join(", ")}`
-        : form.message;
+      // ADD AGE GROUP DETAILS TO ADDITIONAL NOTES
+      const ageGroupMessage = childCount > 0
+        ? `\nChild Age Groups:\n${Object.entries(ageGroupCounts)
+            .map(([group, count]) => `${group}: ${Number(count || 0)}`)
+            .join("\n")}`
+        : "";
+
+      const updatedMessage =
+        `${form.message}${ageGroupMessage}`;
 
       const enquiryData = {
         ...form,
@@ -160,7 +189,7 @@ function NewEnquiry() {
       setShowPopup(true);
 
       setForm(initialForm);
-      setChildAges([]);
+      setAgeGroupCounts(initialAgeGroups);
 
       setTimeout(() => {
         setShowPopup(false);
@@ -323,6 +352,7 @@ function NewEnquiry() {
               />
             </div>
 
+
             {/* PERSON COUNT */}
 
             <div className="field">
@@ -355,7 +385,11 @@ function NewEnquiry() {
               </div>
             </div>
 
+
+            {/* NO. OF ROOMS */}
+
             <div className="field">
+
               <label>No. of Rooms</label>
 
               <input
@@ -369,42 +403,73 @@ function NewEnquiry() {
                 inputMode="numeric"
                 placeholder="e.g. 2"
               />
-            </div>
-            
-            {/* DYNAMIC CHILD AGE FIELDS */}
 
-            {childAges.length > 0 && (
+            </div>
+
+
+            {/* CHILD AGE GROUPS */}
+
+            {Number(form.child) > 0 && (
 
               <div className="field">
 
-                <label>Children Ages</label>
+                <label>Children Age Groups</label>
 
                 <div className="persons-grid">
 
-                  {childAges.map((age, index) => (
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    name="0-4 Years"
+                    value={ageGroupCounts["0-4 Years"]}
+                    onChange={handleAgeGroupChange}
+                    placeholder="0-4 Years"
+                  />
 
-                    <input
-                      key={index}
-                      type="number"
-                      min="0"
-                      max="17"
-                      step="1"
-                      placeholder={`Child ${index + 1} Age`}
-                      value={age}
-                      onChange={(e) =>
-                        handleChildAgeChange(index, e.target.value)
-                      }
-                      required
-                    />
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    name="5-8 Years"
+                    value={ageGroupCounts["5-8 Years"]}
+                    onChange={handleAgeGroupChange}
+                    placeholder="5-8 Years"
+                  />
 
-                  ))}
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    name="9-12 Years"
+                    value={ageGroupCounts["9-12 Years"]}
+                    onChange={handleAgeGroupChange}
+                    placeholder="9-12 Years"
+                  />
+
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    name="13-18 Years"
+                    value={ageGroupCounts["13-18 Years"]}
+                    onChange={handleAgeGroupChange}
+                    placeholder="13-18 Years"
+                  />
 
                 </div>
+
+                <small style={{ color: "#aaa", marginTop: "6px" }}>
+                  Total children in all age groups must match Children Count.
+                </small>
 
               </div>
 
             )}
-
 
           </div>
         </div>
