@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./NewEnquiry.css";
 import api from "../../utils/api";
-import { isBlank, isValidPhoneNumber, normalizePhoneNumber } from "../../utils/formValidation";
+import {
+  isBlank,
+  isValidPhoneNumber,
+  normalizePhoneNumber
+} from "../../utils/formValidation";
 
 function NewEnquiry() {
 
@@ -13,25 +17,19 @@ function NewEnquiry() {
     contact: "",
     email: "",
     pickupCity: "",
-
     purpose: "",
     destination: "",
-
     startDate: "",
     endDate: "",
-
     persons: "",
     adult: "",
     child: "",
     rooms: "",
-
     mealplan: "",
     hotel: "",
     transport: "",
-
     leadSource: "",
     contactTime: "",
-
     status: "Pending",
     message: ""
   };
@@ -40,27 +38,78 @@ function NewEnquiry() {
   const [showPopup, setShowPopup] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // CHILD AGES
+  const [childAges, setChildAges] = useState([]);
+
   // HANDLE CHANGE
   const handleChange = (e) => {
-    const value = e.target.name === "contact" ? normalizePhoneNumber(e.target.value) : e.target.value;
-    setForm({
-      ...form,
-      [e.target.name]: value
-    });
+
+    const { name, value } = e.target;
+
+    const updatedValue =
+      name === "contact"
+        ? normalizePhoneNumber(value)
+        : value;
+
+    setForm(prev => ({
+      ...prev,
+      [name]: updatedValue
+    }));
+
+    // AUTOMATIC CHILD AGE FIELDS
+    if (name === "child") {
+
+      const count = Math.max(
+        0,
+        Math.min(20, Number(value) || 0)
+      );
+
+      setChildAges(prev =>
+        Array.from(
+          { length: count },
+          (_, i) => prev[i] || ""
+        )
+      );
+    }
   };
 
   // AUTO PERSON COUNT
   useEffect(() => {
-    const total = Number(form.adult || 0) + Number(form.child || 0);
-    setForm(prev => ({ ...prev, persons: total }));
+
+    const total =
+      Number(form.adult || 0) +
+      Number(form.child || 0);
+
+    setForm(prev => ({
+      ...prev,
+      persons: total
+    }));
+
   }, [form.adult, form.child]);
+
+  // HANDLE CHILD AGE CHANGE
+  const handleChildAgeChange = (index, value) => {
+
+    setChildAges(prev =>
+      prev.map((age, i) =>
+        i === index ? value : age
+      )
+    );
+
+  };
 
   // SUBMIT
   const handleSubmit = async (e) => {
+
     e.preventDefault();
+
     if (isSubmitting) return;
 
-    if (isBlank(form.name) || isBlank(form.contact) || isBlank(form.destination)) {
+    if (
+      isBlank(form.name) ||
+      isBlank(form.contact) ||
+      isBlank(form.destination)
+    ) {
       alert("Please enter your name, 10-digit contact number, and destination.");
       return;
     }
@@ -70,83 +119,95 @@ function NewEnquiry() {
       return;
     }
 
-    if (form.startDate && form.endDate && form.startDate > form.endDate) {
+    if (
+      form.startDate &&
+      form.endDate &&
+      form.startDate > form.endDate
+    ) {
       alert("Start date cannot be later than the end date.");
       return;
     }
 
-try {
-  setIsSubmitting(true);
+    // VALIDATE CHILD AGES
+    const validAges = childAges.every(age =>
+      age !== "" &&
+      /^\d+$/.test(age) &&
+      Number(age) >= 0 &&
+      Number(age) <= 17
+    );
 
-  // Collect child ages without adding UI fields
- const childCount = Number(form.child || 0);
-const childAges = [];
+    if (!validAges) {
+      alert("Please enter valid ages for all children (0-17).");
+      return;
+    }
 
-for (let i = 1; i <= childCount; i++) {
+    try {
 
-  let age = window.prompt(`Enter Age of Child ${i} (0-17):`);
+      setIsSubmitting(true);
 
-  if (age === null) {
-    return;
-  }
+      // ADD CHILD AGES TO ADDITIONAL NOTES
+      const updatedMessage = childAges.length > 0
+        ? `${form.message}\nChild Ages: ${childAges.join(", ")}`
+        : form.message;
 
-  age = age.trim();
+      const enquiryData = {
+        ...form,
+        message: updatedMessage
+      };
 
-  if (age === "" || !/^\d+$/.test(age) || Number(age) > 17) {
-    alert(`Please enter a valid age for Child ${i} (0-17).`);
-    return;
-  }
+      await api.post("/enquiries", enquiryData);
 
-  childAges.push(Number(age));
-}
+      setShowPopup(true);
 
-  // Add child ages to Additional Notes
-  const updatedMessage = childAges.length > 0
-    ? `${form.message}\nChild Ages: ${childAges.join(", ")}`
-    : form.message;
+      setForm(initialForm);
+      setChildAges([]);
 
-  const enquiryData = {
-    ...form,
-    message: updatedMessage
-  };
+      setTimeout(() => {
+        setShowPopup(false);
+      }, 2000);
 
-  await api.post("/enquiries", enquiryData);
+    } catch (error) {
 
-  setShowPopup(true);
-  setForm(initialForm);
+      alert("Unable to submit enquiry");
 
-  setTimeout(() => {
-    setShowPopup(false);
-  }, 2000);
+    } finally {
 
-} catch {
-  alert("Unable to submit enquiry");
-} finally {
-  setIsSubmitting(false);
-}
+      setIsSubmitting(false);
+
+    }
   };
 
   return (
+
     <div className="enquiry-page">
 
       <div className="enquiry-header">
-        <h1> ENQUIRE NOW</h1>
+        <h1>ENQUIRE NOW</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="enquiry-form">
 
         {/* CUSTOMER DETAILS */}
+
         <div className="form-section">
+
           <h3>Guest Details</h3>
 
           <div className="form-grid">
+
             <div className="field">
               <label>Guest Name</label>
-              <input name="name" value={form.name} onChange={handleChange} required />
+              <input
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
             </div>
 
             <div className="field">
               <label>Contact Number</label>
+
               <input
                 type="tel"
                 name="contact"
@@ -162,24 +223,44 @@ for (let i = 1; i <= childCount; i++) {
 
             <div className="field">
               <label>Email</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} />
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+              />
             </div>
 
             <div className="field">
               <label>Pickup City</label>
-              <input name="pickupCity" value={form.pickupCity} onChange={handleChange} />
+              <input
+                name="pickupCity"
+                value={form.pickupCity}
+                onChange={handleChange}
+              />
             </div>
+
           </div>
         </div>
 
+
         {/* TRAVEL DETAILS */}
+
         <div className="form-section">
+
           <h3>Travel Details</h3>
 
           <div className="form-grid">
+
             <div className="field">
               <label>Travel Type</label>
-              <select name="purpose" value={form.purpose} onChange={handleChange} required>
+
+              <select
+                name="purpose"
+                value={form.purpose}
+                onChange={handleChange}
+                required
+              >
                 <option value="">Select travel type</option>
                 <option value="Honeymoon">Honeymoon</option>
                 <option value="Family">Family</option>
@@ -193,40 +274,126 @@ for (let i = 1; i <= childCount; i++) {
 
             <div className="field">
               <label>Destination</label>
-              <input name="destination" value={form.destination} onChange={handleChange} required />
+
+              <input
+                name="destination"
+                value={form.destination}
+                onChange={handleChange}
+                required
+              />
             </div>
 
             <div className="field">
-                <label>Meal Plan</label>
-                <select name="mealplan" value={form.mealplan} onChange={handleChange}>
-                  <option value="">Select</option>
-                  <option value="EPAI">EPAI (Room Only)</option>
-                  <option value="CPAI">CPAI (Breakfast)</option>
-                  <option value="MAPAI">MAPAI (Breakfast + Dinner)</option>
-                  <option value="APAI">APAI (All Meals)</option>
-                </select>
-              </div>
+              <label>Meal Plan</label>
+
+              <select
+                name="mealplan"
+                value={form.mealplan}
+                onChange={handleChange}
+              >
+                <option value="">Select</option>
+                <option value="EPAI">EPAI (Room Only)</option>
+                <option value="CPAI">CPAI (Breakfast)</option>
+                <option value="MAPAI">MAPAI (Breakfast + Dinner)</option>
+                <option value="APAI">APAI (All Meals)</option>
+              </select>
+            </div>
 
             <div className="field">
               <label>Tour Start Date</label>
-              <input type="date" name="startDate" value={form.startDate} onChange={handleChange} max={form.endDate || undefined} />
+
+              <input
+                type="date"
+                name="startDate"
+                value={form.startDate}
+                onChange={handleChange}
+                max={form.endDate || undefined}
+              />
             </div>
 
             <div className="field">
               <label>Tour End Date</label>
-              <input type="date" name="endDate" value={form.endDate} onChange={handleChange} min={form.startDate || undefined} />
+
+              <input
+                type="date"
+                name="endDate"
+                value={form.endDate}
+                onChange={handleChange}
+                min={form.startDate || undefined}
+              />
             </div>
 
+            {/* PERSON COUNT */}
+
             <div className="field">
+
               <label>Total Persons ({form.persons})</label>
+
               <div className="persons-grid">
-                <input type="number" min="0" step="1" name="adult" value={form.adult} onChange={handleChange} placeholder="Adults" />
-                <input type="number" min="0" step="1" name="child" value={form.child} onChange={handleChange} placeholder="Children" />
+
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  name="adult"
+                  value={form.adult}
+                  onChange={handleChange}
+                  placeholder="Adults"
+                />
+
+                <input
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="1"
+                  name="child"
+                  value={form.child}
+                  onChange={handleChange}
+                  placeholder="Children"
+                />
+
               </div>
             </div>
 
+
+            {/* DYNAMIC CHILD AGE FIELDS */}
+
+            {childAges.length > 0 && (
+
+              <div className="field">
+
+                <label>Children Ages</label>
+
+                <div className="persons-grid">
+
+                  {childAges.map((age, index) => (
+
+                    <input
+                      key={index}
+                      type="number"
+                      min="0"
+                      max="17"
+                      step="1"
+                      placeholder={`Child ${index + 1} Age`}
+                      value={age}
+                      onChange={(e) =>
+                        handleChildAgeChange(index, e.target.value)
+                      }
+                      required
+                    />
+
+                  ))}
+
+                </div>
+
+              </div>
+
+            )}
+
+
             <div className="field">
               <label>No. of Rooms</label>
+
               <input
                 type="number"
                 min="1"
@@ -239,17 +406,27 @@ for (let i = 1; i <= childCount; i++) {
                 placeholder="e.g. 2"
               />
             </div>
+
           </div>
         </div>
 
+
         {/* PREFERENCES */}
+
         <div className="form-section">
+
           <h3>Preferences</h3>
 
           <div className="form-grid">
+
             <div className="field">
               <label>Hotel Type</label>
-              <select name="hotel" value={form.hotel} onChange={handleChange}>
+
+              <select
+                name="hotel"
+                value={form.hotel}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 <option>3 Star</option>
                 <option>4 Star</option>
@@ -259,7 +436,12 @@ for (let i = 1; i <= childCount; i++) {
 
             <div className="field">
               <label>Transport</label>
-              <select name="transport" value={form.transport} onChange={handleChange}>
+
+              <select
+                name="transport"
+                value={form.transport}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 <option>Standard</option>
                 <option>Premium</option>
@@ -269,7 +451,12 @@ for (let i = 1; i <= childCount; i++) {
 
             <div className="field">
               <label>Lead Source</label>
-              <select name="leadSource" value={form.leadSource} onChange={handleChange}>
+
+              <select
+                name="leadSource"
+                value={form.leadSource}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 <option>Instagram</option>
                 <option>Website</option>
@@ -281,43 +468,75 @@ for (let i = 1; i <= childCount; i++) {
 
             <div className="field">
               <label>Preferred Contact Time</label>
-              <select name="contactTime" value={form.contactTime} onChange={handleChange}>
+
+              <select
+                name="contactTime"
+                value={form.contactTime}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 <option>Morning</option>
                 <option>Afternoon</option>
                 <option>Evening</option>
               </select>
             </div>
+
           </div>
         </div>
 
-        {/* MESSAGE */}
+
+        {/* ADDITIONAL NOTES */}
+
         <div className="form-section">
+
           <h3>Additional Notes</h3>
 
           <div className="field full">
-            <textarea name="message" value={form.message} onChange={handleChange} />
+
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+            />
+
           </div>
         </div>
 
+
         {/* BUTTONS */}
+
         <div className="form-buttons">
-          <button type="button" className="back-btn" onClick={() => navigate("/")}>
+
+          <button
+            type="button"
+            className="back-btn"
+            onClick={() => navigate("/")}
+          >
             Back
           </button>
 
-          <button className="submit-btn" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+          <button
+            className="submit-btn"
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
             {isSubmitting ? "Submitting enquiry…" : "Submit Enquiry"}
           </button>
+
         </div>
 
       </form>
 
+
       {/* SUCCESS POPUP */}
+
       {showPopup && (
+
         <div className="success-popup">
           Enquiry Submitted Successfully
         </div>
+
       )}
 
     </div>
