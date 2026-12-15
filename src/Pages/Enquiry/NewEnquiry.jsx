@@ -355,7 +355,22 @@ function NewEnquiry() {
               </div>
             </div>
 
+            <div className="field">
+              <label>No. of Rooms</label>
 
+              <input
+                type="number"
+                min="1"
+                max="100"
+                step="1"
+                name="rooms"
+                value={form.rooms}
+                onChange={handleChange}
+                inputMode="numeric"
+                placeholder="e.g. 2"
+              />
+            </div>
+            
             {/* DYNAMIC CHILD AGE FIELDS */}
 
             {childAges.length > 0 && (
@@ -390,22 +405,6 @@ function NewEnquiry() {
 
             )}
 
-
-            <div className="field">
-              <label>No. of Rooms</label>
-
-              <input
-                type="number"
-                min="1"
-                max="100"
-                step="1"
-                name="rooms"
-                value={form.rooms}
-                onChange={handleChange}
-                inputMode="numeric"
-                placeholder="e.g. 2"
-              />
-            </div>
 
           </div>
         </div>
