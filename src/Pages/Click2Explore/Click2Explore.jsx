@@ -48,7 +48,7 @@ const MAPS = [
   }
 ];
 
-const REGION_COLOR_FALLBACKS = [
+/*const REGION_COLOR_FALLBACKS = [
   "#ef646f",
   "#f59f3d",
   "#fae93f",
@@ -59,7 +59,13 @@ const REGION_COLOR_FALLBACKS = [
   "#61539a",
   "#d94f70",
   "#9aa04e"
-];
+];*/
+const getRegionColor = (index) => {
+  const hue = (index * 137.508) % 360;
+  const saturation = 68 + (index % 3) * 5;
+  const lightness = 65 + (index % 2) * 5;
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+};
 const MAP_ZOOM_MIN = 1;
 const MAP_ZOOM_MAX = 2.25;
 const MAP_ZOOM_STEP = 0.25;
@@ -715,7 +721,8 @@ export default function Click2Explore() {
                         <path
                           d={featurePath(feature, mapProjection)}
                           className={`geo-region ${isSelected ? "selected" : ""}`}
-                          style={{ "--region-fill": properties.color || REGION_COLOR_FALLBACKS[index % REGION_COLOR_FALLBACKS.length] }}
+                          //style={{ "--region-fill": properties.color || REGION_COLOR_FALLBACKS[index % REGION_COLOR_FALLBACKS.length] }}
+                          style={{"--region-fill": getRegionColor(index)}}
                           fillRule="evenodd"
                           clipRule="evenodd"
                           onClick={() => selectRegion(feature, activeMap.key)}
